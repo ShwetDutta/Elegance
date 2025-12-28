@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Élégance - Timeless Luxury</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            color: #2c2c2c;
+            background: #fafafa;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            color: #2c2c2c;
+            text-transform: uppercase;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: #2c2c2c;
+            transition: all 0.3s;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #2c2c2c;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .nav-links a:hover {
+            color: #c9a961;
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 80px;
+            height: 90vh;
+            min-height: 500px;
+            /* PLACEHOLDER: Add your hero background image here */
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('') center/cover no-repeat,
+                        #d4c5b0;
+            /* Example: background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero-bg.jpg') center/cover no-repeat; */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 8vw, 72px);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            font-size: clamp(14px, 2vw, 18px);
+            letter-spacing: 3px;
+            margin-bottom: 40px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+            text-decoration: none;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 12px;
+            transition: all 0.3s;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .cta-button:hover {
+            background: white;
+            color: #2c2c2c;
+        }
+
+        /* Featured Section */
+        .featured {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: clamp(32px, 5vw, 42px);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            color: #2c2c2c;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .product-card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.4s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 450px;
+            background: #e8e8e8;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* PLACEHOLDER: Add your product images here */
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+            /* Example usage: <img src="images/product1.jpg" alt="Product Name"> */
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #c9a961;
+            color: white;
+            padding: 8px 16px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Arial', sans-serif;
+            z-index: 10;
+        }
+
+        .product-info {
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: clamp(20px, 3vw, 24px);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .product-description {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+        }
+
+        .product-price {
+            font-size: 20px;
+            color: #2c2c2c;
+            margin-bottom: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .whatsapp-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 30px;
+            background: #2c2c2c;
+            color: #c9a961;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            font-family: 'Arial', sans-serif;
+            border: 2px solid #2c2c2c;
+        }
+
+        .whatsapp-button:hover {
+            background: #c9a961;
+            color: #2c2c2c;
+            border-color: #c9a961;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-icon {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* About Section */
+        .about {
+            background: #f5f1ed;
+            padding: 80px 20px;
+            margin: 80px 0;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content h2 {
+            font-size: clamp(36px, 5vw, 48px);
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .about-content p {
+            font-size: clamp(14px, 2vw, 16px);
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        /* Collections Preview */
+        .collections {
+            max-width: 1400px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .collection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .collection-item {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            cursor: pointer;
+            /* PLACEHOLDER: Add your collection images here */
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('') center/cover no-repeat,
+                        #1a3a52;
+            /* Example: background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('images/mens-collection.jpg') center/cover no-repeat; */
+        }
+
+        .collection-item:nth-child(2) {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('') center/cover no-repeat,
+                        #6b2d3e;
+        }
+
+        .collection-bg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.6s;
+        }
+
+        .collection-item:hover .collection-bg {
+            transform: scale(1.05);
+        }
+
+        .collection-title {
+            color: white;
+            font-size: clamp(28px, 4vw, 36px);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c2c2c;
+            color: #c9a961;
+            padding: 60px 20px 30px;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #999;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 2;
+            font-family: 'Arial', sans-serif;
+            display: block;
+        }
+
+        .footer-section a:hover {
+            color: #c9a961;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 13px;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            z-index: 999;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 15px 20px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 30px;
+                gap: 25px;
+                transition: left 0.3s;
+                border-bottom: 1px solid #e8e8e8;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero {
+                height: 70vh;
+                margin-top: 70px;
+            }
+
+            .hero h1 {
+                letter-spacing: 4px;
+            }
+
+            .hero p {
+                letter-spacing: 2px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .product-image {
+                height: 400px;
+            }
+
+            .collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .collection-item {
+                height: 350px;
+            }
+
+            .whatsapp-float {
+                bottom: 20px;
+                right: 20px;
+                width: 55px;
+                height: 55px;
+            }
+
+            .whatsapp-float svg {
+                width: 28px;
+                height: 28px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        /* Tablet Responsive */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Large Desktop */
+        @media (min-width: 1400px) {
+            .product-grid {
+                gap: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Élégance</div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#collections">Collections</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- PLACEHOLDER: Add your hero background image in CSS above or inline style -->
+        <!-- Example: style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('images/hero-background.jpg')" -->
+        <div class="hero-content">
+            <h1>Élégance</h1>
+            <p>Where Timeless Meets Contemporary</p>
+            <a href="#collections" class="cta-button">Explore Collection</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="collections" class="featured">
+        <h2 class="section-title">Featured Collection</h2>
+        
+        <div class="product-grid">
+            <!-- Product 1 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <!-- PLACEHOLDER: Add your product image here -->
+                     <img src="Next TEXTURED - Sako - navy blue.jpeg" alt="Midnight Azure Blazer"> 
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#1a3a52"/>
+                        <text x="50%" y="50%" font-size="60" fill="#ffffff" opacity="0.2" text-anchor="middle" dy=".3em" font-family="serif">IMAGE</text>
+                        <text x="50%" y="60%" font-size="16" fill="#ffffff" opacity="0.4" text-anchor="middle" dy=".3em" font-family="Arial">Add product image here</text>
+                    </svg>
+                    <div class="product-badge">New</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Midnight Azure Blazer</h3>
+                    <p class="product-description">Premium Italian wool blend with silk lining. Tailored fit for the modern professional.</p>
+                    <p class="product-price">₹18,999</p>
+                    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Midnight%20Azure%20Blazer.%20Could%20you%20please%20share%20available%20sizes%20and%20colors%3F" class="whatsapp-button" target="_blank">
+                        <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 2 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <!-- PLACEHOLDER: Add your product image here -->
+                    <img src="download (5).jpeg" alt="Champagne Silk Dress">
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#f5e6d3"/>
+                        <text x="50%" y="50%" font-size="60" fill="#c9a961" opacity="0.3" text-anchor="middle" dy=".3em" font-family="serif">IMAGE</text>
+                        <text x="50%" y="60%" font-size="16" fill="#c9a961" opacity="0.5" text-anchor="middle" dy=".3em" font-family="Arial">Add product image here</text>
+                    </svg>
+                    <div class="product-badge">Trending</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Champagne Silk Dress</h3>
+                    <p class="product-description">Luxurious silk charmeuse with hand-stitched details. Perfect for evening elegance.</p>
+                    <p class="product-price">₹24,999</p>
+                    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Champagne%20Silk%20Dress.%20Could%20you%20please%20share%20available%20sizes%20and%20colors%3F" class="whatsapp-button" target="_blank">
+                        <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 3 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <!-- PLACEHOLDER: Add your product image here -->
+                    <img src="Burgundy Tailored Fit Havana Dinner Jacket in Stretch Cotton Velvet.jpeg" alt="Burgundy Velvet Coat"> 
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#6b2d3e"/>
+                        <text x="50%" y="50%" font-size="60" fill="#ffffff" opacity="0.2" text-anchor="middle" dy=".3em" font-family="serif">IMAGE</text>
+                        <text x="50%" y="60%" font-size="16" fill="#ffffff" opacity="0.4" text-anchor="middle" dy=".3em" font-family="Arial">Add product image here</text>
+                    </svg>
+                    <div class="product-badge">Exclusive</div>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Burgundy Velvet Coat</h3>
+                    <p class="product-description">Rich cotton velvet with satin trim. Statement piece for the discerning collector.</p>
+                    <p class="product-price">₹32,999</p>
+                    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Burgundy%20Velvet%20Coat.%20Could%20you%20please%20share%20available%20sizes%20and%20colors%3F" class="whatsapp-button" target="_blank">
+                        <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Product 4 -->
+            <div class="product-card">
+                <div class="product-image">
+                    <!-- PLACEHOLDER: Add your product image here -->
+                    <img src="Women Loose Round Neck Twist Textured Pullover Sweater.jpeg" alt="Emerald Cashmere Sweater"> 
+                    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100%" height="100%" fill="#2a5244"/>
+                        <text x="50%" y="50%" font-size="60" fill="#c9a961" opacity="0.3" text-anchor="middle" dy=".3em" font-family="serif">IMAGE</text>
+                        <text x="50%" y="60%" font-size="16" fill="#c9a961" opacity="0.5" text-anchor="middle" dy=".3em" font-family="Arial">Add product image here</text>
+                    </svg>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Emerald Cashmere Sweater</h3>
+                    <p class="product-description">Pure Mongolian cashmere with ribbed detailing. Timeless comfort meets elegance.</p>
+                    <p class="product-price">₹28,999</p>
+                    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Emerald%20Cashmere%20Sweater.%20Could%20you%20please%20share%20available%20sizes%20and%20colors%3F" class="whatsapp-button" target="_blank">
+                        <svg class="whatsapp-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                        </svg>
+                        Order on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="about-content">
+            <h2>Crafted with Passion</h2>
+            <p>At Élégance, we believe that true luxury lies in the details. Each piece in our collection is meticulously crafted using the finest materials sourced from around the world. Our commitment to quality and timeless design ensures that every garment becomes a cherished part of your wardrobe.</p>
+            <p>From Italian silks to Scottish cashmere, we work with master artisans who share our vision of creating clothing that transcends trends and celebrates enduring style.</p>
+        </div>
+    </section>
+
+   <!-- Collections -->
+<section class="collections">
+    <h2 class="section-title">Explore Our Collections</h2>
+    <div class="collection-grid">
+        <a href="mens-collection.html" class="collection-item">
+            <div class="collection-bg">
+                <h3 class="collection-title">Men's Collection</h3>
+            </div>
+        </a>
+        <a href="womens-collection.html" class="collection-item">
+            <div class="collection-bg">
+                <h3 class="collection-title">Women's Collection</h3>
+            </div>
+        </a>
+    </div>
+</section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Élégance</h3>
+                <p>Redefining luxury fashion with timeless elegance and contemporary sophistication.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#home">Home</a>
+                <a href="#collections">Collections</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>Email: info@elegance.com</p>
+                <p>Phone: +91 98765 43210</p>
+                <p>WhatsApp: +91 98765 43210</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <p>Instagram: @elegance_official</p>
+                <p>Facebook: /elegance</p>
+                <p>Pinterest: /elegance</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Élégance. All rights reserved. | Luxury Redefined</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20luxury%20collection." class="whatsapp-float" target="_blank" aria-label="Contact us on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <!-- JavaScript for Mobile Menu -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close menu when clicking on a link
+        const links = navLinks.querySelectorAll('a');
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

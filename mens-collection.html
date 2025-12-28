@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Men's Collection - Élégance</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Georgia", serif;
+        color: #2c2c2c;
+        background: #fafafa;
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        border-bottom: 1px solid #e8e8e8;
+      }
+
+      .nav-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: 300;
+        letter-spacing: 3px;
+        color: #2c2c2c;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 5px;
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 2px;
+        background: #2c2c2c;
+        transition: all 0.3s;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #2c2c2c;
+        font-size: 14px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: color 0.3s;
+        font-family: "Arial", sans-serif;
+      }
+
+      .nav-links a:hover {
+        color: #c9a961;
+      }
+
+      /* Page Header */
+      .page-header {
+        margin-top: 80px;
+        height: 50vh;
+        min-height: 400px;
+        background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("") center/cover no-repeat, #1a3a52;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .page-header h1 {
+        font-size: clamp(42px, 6vw, 64px);
+        font-weight: 300;
+        letter-spacing: 6px;
+        color: white;
+        text-transform: uppercase;
+      }
+
+      /* Products Section */
+      .products-section {
+        max-width: 1400px;
+        margin: 80px auto;
+        padding: 0 20px;
+      }
+
+      .section-subtitle {
+        text-align: center;
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 60px;
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 40px;
+        justify-items: center;
+      }
+
+      .product-card {
+        position: relative;
+        overflow: hidden;
+        cursor: pointer;
+        transition: transform 0.4s;
+      }
+
+      .product-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .product-image {
+        width: 100%;
+        height: 450px;
+        background: #e8e8e8;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s;
+      }
+
+      .product-card:hover .product-image img {
+        transform: scale(1.05);
+      }
+
+      .product-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: #c9a961;
+        color: white;
+        padding: 8px 16px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        font-family: "Arial", sans-serif;
+        z-index: 10;
+      }
+
+      .product-info {
+        padding: 30px 0;
+        text-align: center;
+      }
+
+      .product-name {
+        font-size: clamp(20px, 3vw, 24px);
+        margin-bottom: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .product-description {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 15px;
+        font-family: "Arial", sans-serif;
+        line-height: 1.6;
+      }
+
+      .product-price {
+        font-size: 20px;
+        color: #2c2c2c;
+        margin-bottom: 20px;
+        font-family: "Arial", sans-serif;
+      }
+
+      .whatsapp-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px 30px;
+        background: #2c2c2c;
+        color: #c9a961;
+        text-decoration: none;
+        font-size: 12px;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        transition: all 0.3s;
+        font-family: "Arial", sans-serif;
+        border: 2px solid #2c2c2c;
+      }
+
+      .whatsapp-button:hover {
+        background: #c9a961;
+        color: #2c2c2c;
+        border-color: #c9a961;
+        transform: translateY(-2px);
+      }
+
+      .whatsapp-icon {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+
+      /* Footer */
+      footer {
+        background: #2c2c2c;
+        color: #c9a961;
+        padding: 60px 20px 30px;
+        margin-top: 100px;
+      }
+
+      .footer-content {
+        max-width: 1400px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-section h3 {
+        font-size: 16px;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+        font-weight: 300;
+      }
+
+      .footer-section p,
+      .footer-section a {
+        color: #999;
+        text-decoration: none;
+        font-size: 14px;
+        line-height: 2;
+        font-family: "Arial", sans-serif;
+        display: block;
+      }
+
+      .footer-section a:hover {
+        color: #c9a961;
+      }
+
+      .footer-bottom {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid #444;
+        color: #999;
+        font-size: 13px;
+        font-family: "Arial", sans-serif;
+      }
+
+      .whatsapp-float {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 60px;
+        height: 60px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        cursor: pointer;
+        z-index: 999;
+        transition: transform 0.3s;
+        text-decoration: none;
+      }
+
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+      }
+
+      .whatsapp-float svg {
+        width: 32px;
+        height: 32px;
+        fill: white;
+      }
+
+      /* Mobile Responsive */
+      @media (max-width: 768px) {
+        .nav-container {
+          padding: 15px 20px;
+        }
+
+        .logo {
+          font-size: 22px;
+        }
+
+        .menu-toggle {
+          display: flex;
+        }
+
+        .nav-links {
+          position: fixed;
+          top: 70px;
+          left: -100%;
+          width: 100%;
+          background: rgba(255, 255, 255, 0.98);
+          backdrop-filter: blur(10px);
+          flex-direction: column;
+          padding: 30px;
+          gap: 25px;
+          transition: left 0.3s;
+          border-bottom: 1px solid #e8e8e8;
+        }
+
+        .nav-links.active {
+          left: 0;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .whatsapp-float {
+          bottom: 20px;
+          right: 20px;
+          width: 55px;
+          height: 55px;
+        }
+      }
+
+      @media (min-width: 769px) and (max-width: 1024px) {
+        .product-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="index.html" class="logo">Élégance</a>
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#collections">Collections</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+      <h1>Men's Collection</h1>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+      <p class="section-subtitle">
+        Discover our exclusive range of men's luxury apparel. Each piece is
+        crafted with precision and attention to detail.
+      </p>
+
+      <div class="product-grid">
+        <!-- Product 1 -->
+<div class="product-card">
+  <div class="product-image">
+    <img
+      src="Next TEXTURED - Sako - navy blue.jpeg"
+      alt="Midnight Azure Blazer"
+    />
+    <div class="product-badge">New</div>
+  </div>
+
+  <div class="product-info">
+    <h3 class="product-name">Midnight Azure Blazer</h3>
+
+    <p class="product-description">
+      Premium Italian wool blend with silk lining. Tailored fit for the modern professional.
+    </p>
+
+    <p class="product-price">₹18,999</p>
+
+    <a
+      href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Midnight%20Azure%20Blazer%20from%20the%20Men%27s%20Collection.%20Could%20you%20please%20share%20available%20sizes%3F"
+      class="whatsapp-button"
+      target="_blank"
+      rel="noopener"
+    >
+      <svg
+        class="whatsapp-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+      Order on WhatsApp
+    </a>
+  </div>
+</div>
+
+
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="Dark Grey Tailored Fit Havana Suit Jacket in Pure S110's Wool.jpeg" alt="Charcoal Wool Suit">
+            <div class="product-badge">Bestseller</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Charcoal Wool Suit</h3>
+            <p class="product-description">
+              Classic two-piece suit in premium wool. Perfect for business and
+              formal occasions.
+            </p>
+            <p class="product-price">₹45,999</p>
+            <a
+              href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Charcoal%20Wool%20Suit%20from%20the%20Men%27s%20Collection.%20Could%20you%20please%20share%20available%20sizes%3F"
+              class="whatsapp-button"
+              target="_blank"
+            >
+              <svg
+                class="whatsapp-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Order on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-image">
+           <img src="Charcoal Wool Cashmere Blend Overcoat.jpeg" alt="Slate Grey Overcoat">
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Slate Grey Overcoat</h3>
+            <p class="product-description">
+              Luxurious cashmere blend overcoat. Sophisticated design for cold
+              weather elegance.
+            </p>
+            <p class="product-price">₹38,999</p>
+            <a
+              href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Slate%20Grey%20Overcoat%20from%20the%20Men%27s%20Collection.%20Could%20you%20please%20share%20available%20sizes%3F"
+              class="whatsapp-button"
+              target="_blank"
+            >
+              <svg
+                class="whatsapp-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Order on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-image">
+           <img src="BESPARED _ Men's Jumpers in Upcycled Cashmere_.jpeg" alt="Camel Cashmere Turtleneck">
+            <div class="product-badge">Limited</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Camel Cashmere Turtleneck</h3>
+            <p class="product-description">
+              Pure cashmere turtleneck sweater. Timeless style meets
+              unparalleled comfort.
+            </p>
+            <p class="product-price">₹26,999</p>
+            <a
+              href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Camel%20Cashmere%20Turtleneck%20from%20the%20Men%27s%20Collection.%20Could%20you%20please%20share%20available%20sizes%3F"
+              class="whatsapp-button"
+              target="_blank"
+            >
+              <svg
+                class="whatsapp-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Order on WhatsApp
+            </a>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="Dark Green Tailored Fit Havana Dinner Jacket in Stretch Cotton Velvet.jpeg" alt="Forest Green Dinner Jacket">
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Forest Green Dinner Jacket</h3>
+            <p class="product-description">
+              Velvet dinner jacket with satin lapels. Make a statement at any
+              formal event.
+            </p>
+            <p class="product-price">₹42,999</p>
+            <a
+              href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Forest%20Green%20Dinner%20Jacket%20from%20the%20Men%27s%20Collection.%20Could%20you%20please%20share%20available%20sizes%3F"
+              class="whatsapp-button"
+              target="_blank"
+            >
+              <svg
+                class="whatsapp-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Order on WhatsApp
+            </a>
+          </div>
+        </div>
+        <!-- Product 6 -->
+        <div class="product-card">
+          <div class="product-image">
+         <img src="Everyday Linen Shirt.jpeg" alt="Beige Linen Shirt">
+            <div class="product-badge">New</div>
+          </div>
+          <div class="product-info">
+            <h3 class="product-name">Beige Linen Shirt</h3>
+            <p class="product-description">
+              Premium Italian linen shirt. Breathable elegance for warm weather
+              occasions.
+            </p>
+            <p class="product-price">₹12,999</p>
+            <a
+              href="https://wa.me/919876543210?text=Hi%2C%20I%27m%20interested%20in%20the%20Beige%20Linen%20Shirt%20from%20the%20Men%27s%20Collection.%20Could%20you%20please%20share%20available%20sizes%3F"
+              class="whatsapp-button"
+              target="_blank"
+            >
+              <svg
+                class="whatsapp-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                />
+              </svg>
+              Order on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3>Élégance</h3>
+          <p>
+            Redefining luxury fashion with timeless elegance and contemporary
+            sophistication.
+          </p>
+        </div>
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="mens-collection.html">Men's Collection</a>
+          <a href="womens-collection.html">Women's Collection</a>
+          <a href="index.html#about">About Us</a>
+        </div>
+        <div class="footer-section">
+          <h3>Contact</h3>
+          <p>Email: info@elegance.com</p>
+          <p>Phone: +91 98765 43210</p>
+          <p>WhatsApp: +91 98765 43210</p>
+        </div>
+        <div class="footer-section">
+          <h3>Follow Us</h3>
+          <p>Instagram: @elegance_official</p>
+          <p>Facebook: /elegance</p>
+          <p>Pinterest: /elegance</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Élégance. All rights reserved. | Luxury Redefined</p>
+      </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      href="https://wa.me/919876543210?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20your%20Men%27s%20Collection."
+      class="whatsapp-float"
+      target="_blank"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+        />
+      </svg>
+    </a>
+
+    <!-- JavaScript -->
+    <script>
+      const menuToggle = document.getElementById("menuToggle");
+      const navLinks = document.getElementById("navLinks");
+
+      menuToggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+      });
+
+      const links = navLinks.querySelectorAll("a");
+      links.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("active");
+        });
+      });
+    </script>
+  </body>
+</html>
